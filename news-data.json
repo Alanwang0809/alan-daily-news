@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "generated_at": "2026-03-20T13:45:00.000+08:00",
+    "source": "小龙虾AI自动新闻收集系统",
+    "total_news": 25,
+    "categories": ["国际", "国内", "AI科技", "经济金融"],
+    "version": "3.0",
+    "automation_ready": true,
+    "next_update": "2026-03-21 08:30",
+    "site_name": "Alan的每日新闻站",
+    "theme_color": "#4CAF50",
+    "description": "专业、及时、可靠的新闻汇总 | 绿色护眼主题"
+  },
+  "news": [
+    {
+      "id": 1,
+      "order": 0,
+      "category": "国际",
+      "title": "美以伊战事进入第二十一天，伊朗祭出新型导弹作为新王牌",
+      "description": "美以伊三方冲突已持续21天，最新动态显示伊朗祭出了此前从未投入使用的'新型导弹'作为新王牌。冲突持续引发国际关注，各方正在寻求外交解决方案。",
+      "time": "2026-03-20T08:00:00+08:00",
+      "link": "https://finance.sina.com.cn/wm/2026-03-20/doc-inhrqyif6870008.shtml",
+      "importance": "high",
+      "tags": ["国际冲突", "中东局势", "军事动态"]
+    },
+    {
+      "id": 2,
+      "order": 1,
+      "category": "国际",
+      "title": "特朗普会晤高市早苗：谁能比日本更懂偷袭",
+      "description": "特朗普在会晤日本防卫大臣高市早苗时，就攻击伊朗前未告知日本一事表示'没人比日本更懂偷袭'。此言引发外交讨论，反映美日关系的复杂性。",
+      "time": "2026-03-20T08:15:00+08:00",
+      "link": "https://finance.sina.com.cn/wm/2026-03-20/doc-inhrqtyz8133567.shtml",
+      "importance": "medium",
+      "tags": ["美日关系", "外交动态", "特朗普"]
+    },
+    {
+      "id": 3,
+      "order": 2,
+      "category": "国际",
+      "title": "伊朗祭出新型导弹作为新王牌，军事专家分析其战略意义",
+      "description": "伊朗在美以伊冲突中祭出了此前从未投入使用的'新型导弹'，被外界视为其新王牌武器。军事专家分析认为，这可能是伊朗展示军事实力和谈判筹码的重要举措。",
+      "time": "2026-03-20T08:30:00+08:00",
+      "link": "https://finance.sina.com.cn/roll/2026-03-20/doc-inhrqptc8241148.shtml",
+      "importance": "high",
+      "tags": ["伊朗军事", "导弹技术", "战略分析"]
+    },
+    {
+      "id": 9,
+      "order": 8,
+      "category": "国内",
+      "title": "以一敌二！'万吨大驱'南昌舰逼退外舰，细节公布展现海军实力",
+      "description": "中国海军'万吨大驱'南昌舰在执行任务时，以一敌二逼退外舰，相关细节近日公布。这次事件展示了中国海军的快速反应能力和专业素养，获得国内外广泛关注。",
+      "time": "2026-03-20T09:30:00+08:00",
+      "link": "https://finance.sina.com.cn/jjxw/2026-03-20/doc-inhrqtzi6954666.shtml",
+      "importance": "high",
+      "tags": ["中国海军", "军事展示", "国防建设"]
+    },
+    {
+      "id": 10,
+      "order": 9,
+      "category": "国内",
+      "title": "社保基金重仓股出炉！4股重仓超10亿元，新进扫货11股",
+      "description": "社保基金最新重仓股名单出炉，其中4只股票重仓超过10亿元，新进买入11只股票。这一投资布局调整反映了社保基金对当前市场环境的判断和长期投资策略。",
+      "time": "2026-03-20T09:45:00+08:00",
+      "link": "https://finance.sina.com.cn/wm/2026-03-20/doc-inhrqtyz8153870.shtml",
+      "importance": "medium",
+      "tags": ["社保基金", "投资布局", "A股市场"]
+    },
+    {
+      "id": 16,
+      "order": 15,
+      "category": "AI科技",
+      "title": "华为：智能化迈向广阔应用阶段，Token经济新蓝海开启",
+      "description": "华为宣布智能化技术正迈向广阔应用阶段，Token经济成为新的发展蓝海，将在多个领域展开应用。这一战略布局显示了华为在AI和数字经济领域的深度思考。",
+      "time": "2026-03-20T10:30:00+08:00",
+      "link": "https://finance.sina.com.cn/roll/2026-03-20/doc-inhrqimp7119236.shtml",
+      "importance": "high",
+      "tags": ["华为", "AI技术", "Token经济", "数字化转型"]
+    },
+    {
+      "id": 17,
+      "order": 16,
+      "category": "AI科技",
+      "title": "雷军称小米将做电脑龙虾！手机龙虾已开放测试",
+      "description": "小米CEO雷军宣布公司将推出'电脑龙虾'产品，此前'手机龙虾'已开放测试。这一系列产品展现了小米在AI硬件领域的创新布局和生态扩展战略。",
+      "time": "2026-03-20T10:45:00+08:00",
+      "link": "https://finance.sina.com.cn/tech/discovery/2026-03-20/doc-inhrqtzi6940662.shtml",
+      "importance": "medium",
+      "tags": ["小米", "AI硬件", "产品创新", "雷军"]
+    },
+    {
+      "id": 18,
+      "order": 17,
+      "category": "AI科技",
+      "title": "豆包开启AI购物内测，电商平台加码'一句话购物'体验",
+      "description": "豆包电商平台开启AI购物功能内测，加码'一句话购物'体验，用户可通过自然语言指令完成购物。这一创新将改变传统电商购物模式，提升用户体验。",
+      "time": "2026-03-20T11:00:00+08:00",
+      "link": "https://finance.sina.com.cn/jjxw/2026-03-20/doc-inhrqtyz8132490.shtml",
+      "importance": "medium",
+      "tags": ["电商AI", "智能购物", "用户体验", "豆包"]
+    },
+    {
+      "id": 22,
+      "order": 21,
+      "category": "经济金融",
+      "title": "A股'千亿市值军团'持续扩围，反映经济结构转型升级成效",
+      "description": "A股市场'千亿市值军团'持续扩围，多个行业龙头公司市值突破千亿。这一现象反映了中国经济结构转型升级的成效，以及资本市场对优质企业的认可。",
+      "time": "2026-03-20T11:45:00+08:00",
+      "link": "https://finance.sina.com.cn/stock/marketresearch/2026-03-20/doc-inhrqtyz8133568.shtml",
+      "importance": "medium",
+      "tags": ["A股市场", "市值管理", "经济转型", "资本市场"]
+    },
+    {
+      "id": 23,
+      "order": 22,
+      "category": "经济金融",
+      "title": "油价高位持续引发通胀担忧，全球央行货币政策面临挑战",
+      "description": "国际油价持续高位运行，引发全球通胀担忧。各国央行货币政策面临挑战，需要在控制通胀和促进经济增长之间寻找平衡点。",
+      "time": "2026-03-20T12:00:00+08:00",
+      "link": "https://finance.sina.com.cn/stock/usstock/c/2026-03-20/doc-inhrqtyz8133569.shtml",
+      "importance": "high",
+      "tags": ["油价", "通胀", "货币政策", "全球经济"]
+    }
+  ]
+}

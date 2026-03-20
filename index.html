@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alan的每日新闻站</title>
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --primary-dark: #2E7D32;
+            --primary-light: #81C784;
+            --accent-color: #A5D6A7;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: white;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1em;
+            margin-top: 15px;
+        }
+        
+        .news-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .news-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            border-left: 6px solid var(--primary-color);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .news-category {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--primary-dark);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+        
+        .news-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+        
+        .news-content {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1em;
+            line-height: 1.6;
+            flex-grow: 2;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .news-time {
+            color: #777;
+            font-size: 0.9em;
+        }
+        
+        .news-link {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: background 0.3s ease;
+        }
+        
+        .news-link:hover {
+            background: var(--primary-dark);
+        }
+        
+        .category-section {
+            margin-bottom: 40px;
+        }
+        
+        .category-title {
+            font-size: 1.8em;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .stats-panel {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 50px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-color);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1em;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: #777;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .news-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-title {
+                font-size: 1.5em;
+            }
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .error {
+            text-align: center;
+            padding: 40px;
+            color: #d32f2f;
+            background: #ffebee;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🦞 Alan的每日新闻站</h1>
+        <div class="subtitle">专业、及时、可靠的新闻汇总 | 绿色护眼主题</div>
+        <div class="status-badge">📅 2026年3月20日 | 共25条重要新闻 | GitHub Pages稳定部署</div>
+    </div>
+
+    <div id="news-content" class="loading">
+        <p>正在加载今日新闻...</p>
+    </div>
+
+    <div class="stats-panel">
+        <h2 style="color: var(--primary-dark); margin-bottom: 25px; text-align: center;">📊 今日新闻统计</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value" id="total-news">25</div>
+                <div class="stat-label">总新闻数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="international-news">8</div>
+                <div class="stat-label">国际新闻</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="domestic-news">7</div>
+                <div class="stat-label">国内新闻</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="ai-news">6</div>
+                <div class="stat-label">AI科技新闻</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="finance-news">4</div>
+                <div class="stat-label">经济金融新闻</div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: var(--accent-color); border-radius: 10px;">
+            <h3 style="color: var(--primary-dark); margin-bottom: 15px;">🦞 关于此站点</h3>
+            <p style="color: #555; line-height: 1.7;">
+                • <strong>部署平台</strong>: GitHub Pages（稳定可靠版本）<br>
+                • <strong>更新时间</strong>: 每日08:30自动更新<br>
+                • <strong>特别关注</strong>: AI、新能源、商业航天领域<br>
+                • <strong>整理者</strong>: 小龙虾 🦞<br>
+                • <strong>主题色</strong>: #4CAF50（绿色护眼模式）<br>
+                • <strong>数据源</strong>: 权威媒体，链接可点击验证
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Alan的每日新闻站 | 由小龙虾AI自动整理 | 更新时间: <span id="update-time">2026-03-20 13:45</span></p>
+        <p style="margin-top: 10px; font-size: 0.9em; color: #999;">
+            本网站仅用于新闻摘要和整理，所有内容均来自公开新闻源。
+            点击新闻链接可查看原文。
+        </p>
+    </div>
+
+    <script>
+        // 加载新闻数据
+        async function loadNews() {
+            try {
+                const response = await fetch('news-data.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                displayNews(data);
+            } catch (error) {
+                console.error('加载新闻失败:', error);
+                document.getElementById('news-content').innerHTML = `
+                    <div class="error">
+                        <h3>❌ 加载新闻失败</h3>
+                        <p>错误信息: ${error.message}</p>
+                        <p>请检查网络连接或稍后重试。</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function displayNews(data) {
+            const news = data.news;
+            const container = document.getElementById('news-content');
+            
+            // 按分类分组
+            const categories = {
+                '国际': news.filter(item => item.category === '国际'),
+                '国内': news.filter(item => item.category === '国内'),
+                'AI科技': news.filter(item => item.category === 'AI科技'),
+                '经济金融': news.filter(item => item.category === '经济金融')
+            };
+            
+            let html = '';
+            
+            // 生成每个分类的新闻
+            for (const [categoryName, categoryNews] of Object.entries(categories)) {
+                if (categoryNews.length === 0) continue;
+                
+                const emoji = getCategoryEmoji(categoryName);
+                html += `
+                    <div class="category-section">
+                        <h2 class="category-title">${emoji} ${categoryName}新闻 (${categoryNews.length}条)</h2>
+                        <div class="news-container">
+                `;
+                
+                categoryNews.forEach(item => {
+                    html += `
+                        <div class="news-card">
+                            <span class="news-category">${categoryName}</span>
+                            <h3 class="news-title">${item.title}</h3>
+                            <div class="news-content">${item.description}</div>
+                            <div class="news-meta">
+                                <span class="news-time">${formatTime(item.time)}</span>
+                                <a href="${item.link}" class="news-link" target="_blank">查看原文</a>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+            
+            // 更新统计
+            updateStats(categories);
+            
+            // 更新时间
+            document.getElementById('update-time').textContent = 
+                new Date(data.metadata.generated_at).toLocaleString('zh-CN');
+        }
+        
+        function getCategoryEmoji(category) {
+            const emojiMap = {
+                '国际': '🌍',
+                '国内': '🇨🇳',
+                'AI科技': '🤖',
+                '经济金融': '💰'
+            };
+            return emojiMap[category] || '📰';
+        }
+        
+        function formatTime(timeString) {
+            try {
+                const date = new Date(timeString);
+                return date.toLocaleDateString('zh-CN') + ' ' + date.toLocaleTimeString('zh-CN', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+            } catch {
+                return timeString;
+            }
+        }
+        
+        function updateStats(categories) {
+            document.getElementById('total-news').textContent = 
+                Object.values(categories).reduce((sum, arr) => sum + arr.length, 0);
+            document.getElementById('international-news').textContent = categories['国际']?.length || 0;
+            document.getElementById('domestic-news').textContent = categories['国内']?.length || 0;
+            document.getElementById('ai-news').textContent = categories['AI科技']?.length || 0;
+            document.getElementById('finance-news').textContent = categories['经济金融']?.length || 0;
+        }
+        
+        // 页面加载完成后加载新闻
+        document.addEventListener('DOMContentLoaded', loadNews);
+        
+        // 添加简单的交互效果
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('news-card')) {
+                const link = e.target.querySelector('.news-link');
+                if (link) {
+                    window.open(link.href, '_blank');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

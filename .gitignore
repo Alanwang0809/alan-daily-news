@@ -1,0 +1,120 @@
+# 依赖文件
+node_modules/
+package-lock.json
+yarn.lock
+
+# 环境文件
+.env
+.env.local
+.env.development
+.env.production
+
+# 日志文件
+*.log
+logs/
+
+# 运行时文件
+*.pid
+*.seed
+*.pid.lock
+
+# 临时文件
+*.tmp
+*.temp
+temp/
+tmp/
+
+# 缓存文件
+.cache/
+.parcel-cache/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 测试文件
+coverage/
+.nyc_output
+
+# 构建文件
+dist/
+build/
+out/
+
+# 配置文件（除了必要的）
+config*.json
+*.config.js
+
+# 数据文件（除了news-data.json）
+*.db
+*.sqlite
+*.csv
+
+# 备份文件
+*.bak
+*.backup
+
+# 文档文件（除了README.md）
+*.docx
+*.pdf
+*.ppt
+
+# 图片文件（除非是网站资源）
+*.jpg
+*.png
+*.gif
+*.svg
+
+# 视频文件
+*.mp4
+*.mov
+*.avi
+
+# 音频文件
+*.mp3
+*.wav
+
+# 压缩文件
+*.zip
+*.tar
+*.gz
+
+# 可执行文件
+*.exe
+*.bin
+
+# Python文件
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# 其他工作文件
+*.md（除了README.md）
+*.txt
+*.rtf
+
+# 特定忽略
+test_files/
+trading/
+ai_chip_investment_system/
+news_collection/
+daily_news_websites/
+公司研究/
+北理工访谈*
+韩明总访谈*
+reminders/
+memory/
+.openclaw/
+
+# 自动生成的文件
+自动化报告*.json
+调试报告*.json
+验证报告*.json
+安全报告*.json
